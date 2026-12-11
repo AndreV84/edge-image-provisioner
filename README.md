@@ -19,7 +19,7 @@ directly:
 
 - writes `/etc/hostname` and rewrites the `127.0.1.1` line in `/etc/hosts`
 - rewrites the `address1=` line under `[ipv4]` in two NetworkManager
-  connection profiles (wireless and wired) with a `/22` address and gateway
+  connection profiles (wireless and wired) with a `/24` address and gateway
 - leaves credentials untouched; it only chmods `600` the profile files
 
 ## Deterministic addressing
