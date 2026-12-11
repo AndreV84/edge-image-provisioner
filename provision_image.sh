@@ -37,7 +37,7 @@ sed -i "s/127.0.1.1.*/127.0.1.1\t$HOSTNAME/g" "$MOUNT_POINT/etc/hosts"
 WLAN_FILE="$MOUNT_POINT/etc/NetworkManager/system-connections/preconfigured.nmconnection"
 if [ -f "$WLAN_FILE" ]; then
     echo "Updating Wireless IP to $WLAN_IP..."
-    # Update the address1 line under [ipv4] using /22 subnet mask
+    # Update the address1 line under [ipv4] using /24 subnet mask
     sed -i "/^\[ipv4\]/,/^\[/ s|address1=.*|address1=$WLAN_IP/$NETMASK,$GATEWAY_WLAN|" "$WLAN_FILE"
     chmod 600 "$WLAN_FILE"
 else
@@ -48,7 +48,7 @@ fi
 ETH_FILE="$MOUNT_POINT/etc/NetworkManager/system-connections/Wired.nmconnection"
 if [ -f "$ETH_FILE" ]; then
     echo "Updating Wired IP to $ETH_IP..."
-    # Update the address1 line under [ipv4] using /22 subnet mask
+    # Update the address1 line under [ipv4] using /24 subnet mask
     sed -i "/^\[ipv4\]/,/^\[/ s|address1=.*|address1=$ETH_IP/$NETMASK,$GATEWAY_ETH|" "$ETH_FILE"
     chmod 600 "$ETH_FILE"
 else
